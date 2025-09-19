@@ -17,19 +17,10 @@ const App = () => {
     website: "",
   })
 
-  // Load from localStorage or API
+  // Calling API
   useEffect(() => {
-    //Checking data is avalible from Localstorage 
-    const savedUsers = localStorage.getItem("users");
-    if (savedUsers) {
-      setUsers(JSON.parse(savedUsers));
-      // console.log(savedUsers)
-      setIsLoading(false)
-    } 
-     //If data is notavalible from Localstorage call Api and set data to local storage and users 
-    else {
-      const apiUrl = "https://jsonplaceholder.typicode.com/users";
-      const options={
+    const apiUrl = "https://jsonplaceholder.typicode.com/users";
+    const options={
         method:'GET'
       }
       //using Asynchronous funtion to call api 
@@ -42,24 +33,14 @@ const App = () => {
           //  Saving the details of the Eachuser in Users
           console.log(usersWithFav)
           setUsers(usersWithFav);
-          
-          //  Saving details of Eachuser in LocalStorage
-          localStorage.setItem("users", JSON.stringify(usersWithFav)); 
-          
+          setIsLoading(false)
         } catch (error) {
           console.error("Error fetching users:", error);
         }
       };
       fetchData();
-    }
+   
   }, []);
-
-  //  Keep localStorage updated
-  useEffect(() => {
-    if (users.length > 0) {
-      localStorage.setItem("users", JSON.stringify(users));
-    }
-  }, [users]);
 
   // Handlers
   // Adding Favourite & removing Favorite
